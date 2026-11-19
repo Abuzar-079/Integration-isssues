@@ -1,0 +1,821 @@
+<messaging:emailTemplate subject="Axolt-{!RelatedTo.Account__r.Name} | Invoice-{!RelatedTo.Name}" recipientType="Contact" relatedToType="Axolt__Invoice__c">
+<messaging:plainTextEmailBody >
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif; font-size:14px; color:#333333; margin:0;">    
+    <tr>
+        <td style="padding-bottom:10px;">
+            Dear {!Recipient.Name},
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding-bottom:10px;">
+            Please find attached a detailed invoice on your account that will be due on 
+            {!TEXT(DAY(RelatedTo.Axolt__Due_Date__c))}/{!TEXT(MONTH(RelatedTo.Axolt__Due_Date__c))}/{!TEXT(YEAR(RelatedTo.Axolt__Due_Date__c))}.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding-bottom:8px;">
+            <strong>The invoice summary is as follows:</strong>
+        </td>
+    </tr>
+</table>
+
+
+<!-- Invoice Summary Table -->
+<table width="600" cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse; font-family: Arial, sans-serif; font-size:14px; border-color:#dddddd; margin:0;">
+    <tr style="background-color:#f5f5f5;">
+        <td width="35%"><strong>Account Name</strong></td>
+        <td>{!RelatedTo.Account__r.Name}</td>
+    </tr>
+
+
+     <tr>
+        <td><strong>Order Number</strong></td>
+        <td>{!RelatedTo.Order_S__r.Name}</td>
+    </tr>
+ 
+
+    <tr style="background-color:#f5f5f5;">
+        <td><strong>Invoice Number</strong></td>
+        <td>{!RelatedTo.Name}</td>
+    </tr>
+
+     <tr>
+        <td><strong>PO Reference</strong></td>
+        <td>{!RelatedTo.Axolt__Customer_Purchase_Order_No__c}</td>
+    </tr>
+
+    <tr style="background-color:#f5f5f5;">
+        <td><strong>Invoice Date</strong></td>
+        <td>
+            {!TEXT(DAY(RelatedTo.Axolt__Invoice_Date__c))}/
+            {!TEXT(MONTH(RelatedTo.Axolt__Invoice_Date__c))}/
+            {!TEXT(YEAR(RelatedTo.Axolt__Invoice_Date__c))}
+        </td>
+    </tr>
+
+    <tr>
+        <td><strong>Invoice Due Date</strong></td>
+        <td>
+            {!TEXT(DAY(RelatedTo.Axolt__Due_Date__c))}/
+            {!TEXT(MONTH(RelatedTo.Axolt__Due_Date__c))}/
+            {!TEXT(YEAR(RelatedTo.Axolt__Due_Date__c))}
+        </td>
+    </tr>
+
+    <tr style="background-color:#f5f5f5;">
+        <td><strong>Invoice Amount</strong></td>
+        <td><strong>{!RelatedTo.CurrencyIsoCode} {!RelatedTo.Axolt__Invoice_Amount__c}</strong></td>
+    </tr>
+</table>
+
+
+
+
+<!-- Payment Details -->
+<table width="500" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif; font-size:12px; color:#333333; margin:0;">
+<tr>
+<td style="padding-bottom:2px;">
+<strong>Payment Details:</strong>
+</td>
+</tr>
+
+<!-- Payment details per currency: static blocks (not formula strings) so the Salesforce template save check does not misread them -->
+<apex:outputText escape="false" rendered="{!RelatedTo.CurrencyIsoCode == 'GBP'}">
+<tr><td>Bank Name: HSBC UK</td></tr>
+<tr><td>Sort Code: 40-07-04</td></tr>
+<tr><td>Account Number: 22012448</td></tr>
+<tr><td>BIC/SWIFT Code: MIDLGB2142V</td></tr>
+<tr><td>IBAN: GB46MIDL40070422012448</td></tr>
+</apex:outputText>
+<apex:outputText escape="false" rendered="{!RelatedTo.CurrencyIsoCode == 'USD'}">
+<tr><td>Account Holder: Axolt Ltd</td></tr>
+<tr><td>Account Number: 8310029012</td></tr>
+<tr><td>Wire Routing Number: 026073150</td></tr>
+<tr><td>SWIFT/BIC: CMFGUS33</td></tr>
+</apex:outputText>
+<apex:outputText escape="false" rendered="{!RelatedTo.CurrencyIsoCode == 'EUR'}">
+<tr><td>Account Name: AXOLT LTD</td></tr>
+<tr><td>IBAN: BE73967031932160</td></tr>
+<tr><td>SWIFT/BIC: TRWIBEB1XXX</td></tr>
+</apex:outputText>
+<apex:outputText escape="false" rendered="{!RelatedTo.CurrencyIsoCode == 'CAD'}">
+<tr><td>Bank Name: TD Canada Trust</td></tr>
+<tr><td>Institution Number: 004</td></tr>
+<tr><td>Transit Number: 92800</td></tr>
+<tr><td>Account Number: 5240591</td></tr>
+</apex:outputText>
+<apex:outputText escape="false" rendered="{!NOT(OR(RelatedTo.CurrencyIsoCode == 'GBP', RelatedTo.CurrencyIsoCode == 'USD', RelatedTo.CurrencyIsoCode == 'EUR', RelatedTo.CurrencyIsoCode == 'CAD'))}">
+<tr><td>No payment details available for this currency.</td></tr>
+</apex:outputText>
+</table>
+
+
+
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; font-size:14px; color:#333333;">
+
+    <tr>
+        <td style="padding-bottom:8px;">
+            We appreciate your timely payment.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding-bottom:8px;">
+            For a quick turnaround, we recommend making a secure payment online. We accept most major credit and debit cards.
+        </td>
+    </tr>
+    
+    <apex:outputText escape="false" rendered="{!relatedTo.Axolt__Payment_Link__c != null}">
+    Alternatively, use the secure payment link below to make payment.<br/><br/>
+    <a href="{!relatedTo.Axolt__Payment_Link__c}" id="url" style="font-family:Arial, Helvetica, sans-serif; font-size:18px; font-weight:bold;text-decoration:none; color:#03A9F4;" target="_blank">Pay Now</a>.
+    </apex:outputText>
+
+    <tr>
+        <td style="padding-bottom:8px;">
+            Please do not respond to this email.
+        </td>
+    </tr>
+
+
+
+</table>
+
+ Sincerely,<br/>
+ Axolt Billing Department
+
+</messaging:plainTextEmailBody>
+
+    <messaging:htmlEmailBody >
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <title>Invoice</title>
+                <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,700" rel="stylesheet"/>
+            </head>
+          
+            <style>
+                .wrapper{
+                    width:800px;
+                    margin:0 auto;
+                    box-shadow: 0 2px 7px rgba(0,0,0,0.10), 0 3px 6px rgba(0,0,0,0.10);
+                    padding:10px;   
+                }
+            </style>
+          
+            <body>
+                <div class="wrapper">
+                    
+                    <!-- INVOICE TITLE -->
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td style="font-family:Open Sans, sans-serif;font-size:22px;color:#333333;
+                   padding:10px;text-align:center;">
+            {!If(RelatedTo.RecordType.Name = 'Advance', 'Proforma INVOICE', 'INVOICE')}
+        </td>
+    </tr>
+</table>
+
+<!-- HEADER: COMPANY LEFT / LOGO RIGHT -->
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td width="70%" valign="top"
+            style="font-family:Open Sans, sans-serif;color:#333333;padding:10px;">
+            <div style="font-size:11pt;font-weight:bold;color:#333333;">
+                <apex:outputText value="{!RelatedTo.company__r.Name}" />
+            </div>
+            <div style="font-size:9pt;margin-top:6px;">
+                <apex:outputText value="{!RelatedTo.company__r.BillingStreet}" /><br/>
+                <apex:outputText value="{!RelatedTo.company__r.BillingCity}" />
+                <apex:outputText value="{!RelatedTo.company__r.BillingState}" /><br/>
+                <apex:outputText value="{!RelatedTo.company__r.BillingCountry}" /><br/>
+                <apex:outputText value="{!RelatedTo.company__r.Phone}" /><br/>
+                <apex:outputText value="{!RelatedTo.company__r.Fax}" />
+            </div>
+        </td>
+
+        <td width="30%" valign="top" align="right" style="padding:10px;">
+            <!--<apex:image url="{!$Label.axolt__CompanyLogo}"  height="85"/>-->
+            <apex:image url="https://axolt--axolt.vf.force.com/resource/1762841961000/Axolt__CompanyLogo"  height="85"/>
+        </td>
+    </tr>
+</table>
+
+
+
+<!-- BILL TO / SHIP TO / META -->
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+
+        <!-- BILL TO -->
+        <td width="33%" valign="top"
+            style="font-family:Open Sans, sans-serif;padding:10px;">
+            <div style="font-size:11pt;font-weight:bold;color:#333;margin-bottom:8px;">
+                Bill To:
+            </div>
+            <div style="font-size:9pt;color:#333;">
+                <apex:outputText value="{!RelatedTo.Account__r.Name}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Contact__r.Name}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Bill_To_Address__r.Name}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Bill_To_Address__r.Axolt__Address_Line1__c}" />
+                <apex:outputText value="{!RelatedTo.Order_S__r.Bill_To_Address__r.Axolt__Address_Line2__c}" />
+                <apex:outputText value="{!RelatedTo.Order_S__r.Bill_To_Address__r.Axolt__Address_Line3__c}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Bill_To_Address__r.Axolt__City__c}" />,&nbsp;
+                <apex:outputText value="{!RelatedTo.Order_S__r.Bill_To_Address__r.Axolt__State__c}" />,&nbsp;
+                <apex:outputText value="{!RelatedTo.Order_S__r.Bill_To_Address__r.Axolt__Postal_Code__c}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Bill_To_Address__r.Axolt__Country__c}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Contact__r.Phone}" />
+            </div>
+        </td>
+
+        <!-- SHIP TO -->
+        <td width="33%" valign="top"
+            style="font-family:Open Sans, sans-serif;padding:10px;">
+            <div style="font-size:11pt;font-weight:bold;color:#333;margin-bottom:8px;">
+                Ship To:
+            </div>
+            <div style="font-size:9pt;color:#333;">
+                <apex:outputText value="{!RelatedTo.Account__r.Name}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Contact__r.Name}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Ship_To_Address__r.Name}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Ship_To_Address__r.Axolt__Address_Line1__c}" />
+                <apex:outputText value="{!RelatedTo.Order_S__r.Ship_To_Address__r.Axolt__Address_Line2__c}" />
+                <apex:outputText value="{!RelatedTo.Order_S__r.Ship_To_Address__r.Axolt__Address_Line3__c}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Ship_To_Address__r.Axolt__City__c}" />,&nbsp;
+                <apex:outputText value="{!RelatedTo.Order_S__r.Ship_To_Address__r.Axolt__State__c}" />,&nbsp;
+                <apex:outputText value="{!RelatedTo.Order_S__r.Ship_To_Address__r.Axolt__Postal_Code__c}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Ship_To_Address__r.Axolt__Country__c}" /><br/>
+                <apex:outputText value="{!RelatedTo.Order_S__r.Contact__r.Phone}" />
+            </div>
+        </td>
+
+        <!-- RIGHT META -->
+        <td width="34%" valign="top" style="padding:10px;">
+            <table width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td align="right"
+                        style="font-family:Open Sans, sans-serif;font-size:9pt;
+                               font-weight:bold;color:#333;padding-right:12px;padding-bottom:5px;">
+                        Invoice:
+                    </td>
+                    <td style="font-family:Open Sans, sans-serif;font-size:9pt;color:#333;padding-bottom:5px;">
+                        <apex:outputText value="{!RelatedTo.Name}" />
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right"
+                        style="font-family:Open Sans, sans-serif;font-size:9pt;
+                               font-weight:bold;color:#333;padding-right:10pt;padding-bottom:5px;">
+                        Order:
+                    </td>
+                    <td style="font-family:Open Sans, sans-serif;font-size:9pt;color:#333;padding-bottom:5px;">
+                        <apex:outputText value="{!RelatedTo.Order_S__r.Name}" />
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right"
+                        style="font-family:Open Sans, sans-serif;font-size:9pt;
+                               font-weight:bold;color:#333;padding-right:12px;padding-bottom:5px;">
+                        Invoice Date:
+                    </td>
+                    <td style="font-family:Open Sans, sans-serif;font-size:9pt;color:#333;padding-bottom:5px;">
+                        <apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!RelatedTo.Axolt__Invoice_Date__c}"/>
+                        </apex:outputText>
+                    </td>
+                </tr>
+                 <tr>
+                    <td align="right"
+                        style="font-family:Open Sans, sans-serif;font-size:9pt;
+                               font-weight:bold;color:#333;padding-right:12px;padding-bottom:5px;">
+                        Invoice Due Date:
+                    </td>
+                    <td style="font-family:Open Sans, sans-serif;font-size:9pt;color:#333;padding-bottom:5px;">
+                        <apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!RelatedTo.Axolt__Due_Date__c}"/>
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right"
+                        style="font-family:Open Sans, sans-serif;font-size:9pt;
+                               font-weight:bold;color:#333;padding-right:12px;padding-bottom:5px;">
+                        Currency:
+                    </td>
+                    <td style="font-family:Open Sans, sans-serif;font-size:9pt;color:#333;padding-bottom:5px;">
+                        <apex:outputText value="{!RelatedTo.CurrencyIsoCode}" />
+                    </td>
+                    
+                    <td></td>
+                  <apex:outputPanel rendered="{!NOT(ISBLANK(RelatedTo.Axolt__Discription__c))}">
+                    <td style="font-family:Open Sans, sans-serif;font-size:9pt;color:#333;padding-bottom:5px;">
+                        <apex:outputText value="{!RelatedTo.Axolt__Discription__c}" escape="false"/>
+                    </td>
+                </apex:outputPanel>
+                </tr>
+                  <tr>
+                    <td align="right"
+                        style="font-family:Open Sans, sans-serif;font-size:9pt;
+                               font-weight:bold;color:#333;padding-right:10pt;padding-bottom:5px;">
+                        PO Reference:
+                    </td>
+                    <td style="font-family:Open Sans, sans-serif;font-size:9pt;color:#333;padding-bottom:5px;">
+                        <apex:outputText value="{!RelatedTo.Axolt__Customer_Purchase_Order_No__c}" />
+                    </td>
+                </tr>
+            </table>
+        </td>
+
+    </tr>
+</table>
+
+
+
+                  
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+    <thead>
+        <tr style="background:#f0f0f0;">
+            <th width="11%" style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                                   padding:14px 10px;text-align:left;font-weight:700;
+                                   border-bottom:2px solid #cfcfcf;">
+                Code
+            </th>
+            <th width="21%" style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                                   padding:14px 10px;text-align:left;font-weight:700;
+                                   border-bottom:2px solid #cfcfcf;">
+                Item
+            </th>
+            <th width="13%" style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                                   padding:14px 10px;text-align:left;font-weight:700;
+                                   border-bottom:2px solid #cfcfcf;">
+                Quantity
+            </th>
+            <th width="14%" style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                                   padding:14px 10px;text-align:left;font-weight:700;
+                                   border-bottom:2px solid #cfcfcf;">
+                Unit Price
+            </th>
+            <th width="11%" style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                                   padding:14px 10px;text-align:left;font-weight:700;
+                                   border-bottom:2px solid #cfcfcf;">
+                Discount
+            </th>
+            <th width="7%" style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                                  padding:14px 10px;text-align:left;font-weight:700;
+                                  border-bottom:2px solid #cfcfcf;">
+                Vat/Tax
+            </th>
+            <th width="13%" style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                                   padding:14px 10px;text-align:right;font-weight:700;
+                                   border-bottom:2px solid #cfcfcf;">
+                Total Price
+            </th>
+            <th width="3%" style="border-bottom:2px solid #cfcfcf;">&nbsp;</th>
+        </tr>
+    </thead>
+
+    <apex:variable value="{!0}" var="subTotal" />
+    <apex:variable value="{!0}" var="discount" />
+    <apex:variable value="{!0}" var="TotalVat" />
+    <apex:variable value="{!0}" var="TotalTax" />
+    <apex:variable value="{!0}" var="itemCounter" />
+
+    <tbody>
+        <apex:repeat var="item" value="{!RelatedTo.Invoice_Line_Items__r}" id="rp">
+
+            <!-- LINE ITEM ROW -->
+            <tr>
+                <td style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                           padding:14px 10px;text-align:left;border-bottom:1px solid #e7e7e7;">
+                    <apex:outputText value="{!item.Product__r.ProductCode}" />
+                    <apex:outputText escape="false" value="<br/>" rendered="{!itemCounter==20}"/>
+                </td>
+
+                <td style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                           padding:14px 10px;text-align:left;border-bottom:1px solid #e7e7e7;">
+                    <apex:outputText value="{!item.Product__r.Name}" />
+                    <apex:outputText escape="false" value="<br/>" rendered="{!itemCounter==20}"/>
+                </td>
+
+                <td style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                           padding:14px 10px;text-align:left;border-bottom:1px solid #e7e7e7;">
+                    <apex:outputText value="{!item.Axolt__Quantity__c}" />
+                    <apex:outputText escape="false" value="<br/>" rendered="{!itemCounter==20}"/>
+                </td>
+
+                <td style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                           padding:14px 10px;text-align:left;border-bottom:1px solid #e7e7e7;">
+                    <!--<apex:outputText value="{!item.Axolt__Unit_Price__c}" />-->
+                    <apex:outputText value="{0,number,#,##0.00}">
+                        <apex:param value="{!item.Axolt__Unit_Price__c}" />
+                    </apex:outputText>
+                    <apex:outputText escape="false" value="<br/>" rendered="{!itemCounter==20}"/>
+                </td>
+
+                <td style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                           padding:14px 10px;text-align:left;border-bottom:1px solid #e7e7e7;">
+                    <!--<apex:outputText value="{!item.Axolt__Discount_Amount__c}" />-->
+                    <apex:outputText value="{0,number,#,##0.00}">
+                        <apex:param value="{!item.Axolt__Discount_Amount__c}" />
+                    </apex:outputText>
+                    <apex:outputText escape="false" value="<br/>" rendered="{!itemCounter==20}"/>
+                </td>
+
+                <td style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                           padding:14px 10px;text-align:left;border-bottom:1px solid #e7e7e7;">
+                    <apex:outputText value="{0, number, 0.00}">
+                        <apex:param value="{!item.Axolt__VAT_Amount__c+item.Axolt__Other_Tax__c}" />
+                        <apex:outputText escape="false" value="<br/>" rendered="{!itemCounter==20}"/>
+                    </apex:outputText>
+                </td>
+
+                <td style="font-family:Open Sans, sans-serif;font-size:12px;color:#333;
+                           padding:14px 10px;text-align:right;border-bottom:1px solid #e7e7e7;">
+                    <!--<apex:outputText value="{!item.Axolt__Total_Price__c}" />-->
+                    <apex:outputText value="{0,number,#,##0.00}">
+                        <apex:param value="{!item.Axolt__Total_Price__c}" />
+                    </apex:outputText>
+                    <apex:outputText escape="false" value="<br/>" rendered="{!itemCounter==20}"/>
+                </td>
+
+                
+            </tr>
+
+            <!-- SUBSCRIPTION DETAILS "CARD" -->
+            <apex:outputText rendered="{!item.Axolt__Order_Product__r.Axolt__Is_Subscribe__c}">
+                <tr>
+                    <td style="border-bottom:1px solid #e7e7e7;">&nbsp;</td>
+
+                    <td colspan="4"
+                        style="padding:0;border-bottom:1px solid #e7e7e7;">
+
+                        <!-- outer gray band -->
+                        <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                            <tr>
+                                <td >
+
+                                    <!-- inner card -->
+                                    <table width="92%" align="right" cellspacing="0" cellpadding="0"
+                                           style="border-collapse:collapse;background:#f7f7f7;border:1px solid #e1e1e1;">
+                                        <tr>
+                                            <td style="padding:6px 6px;font-family:Open Sans, sans-serif;font-size:12px;color:#333;">
+
+                                                <!-- Title -->
+                                                <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                                                    <tr>
+                                                        <td style="font-weight:700;font-size:12px;color:#111;padding-bottom:6px;">
+                                                            Subscription Details For:
+                                                            {!item.Axolt__Product__r.Name}
+                                                            ({!item.Axolt__Product__r.ProductCode})
+                                                        </td>
+                                                    </tr>
+                                                </table>
+
+                                                <!-- Details rows -->
+                                                <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                                                    <tr>
+                                                        <td style="width:40%;padding:4px 4px;color:#333;font-size:12px;">
+                                                            Duration:
+                                                        </td>
+                                                        <!--<td style="padding:4px 4px;color:#333;font-size:12px;">
+                                                            {!item.Axolt__Order_Product__r.Axolt__Month_Duration__c} month(s)
+                                                        </td>-->
+                                                        <td style="padding-top: 3px;">
+                                                          <!--  {!IF(item.Order_Product__r.Year_Duration__c > 0, TEXT(item.Order_Product__r.Year_Duration__c) & ' Year(s) ', '')}
+                                                            {!IF(item.Order_Product__r.Month_Duration__c > 0, TEXT(item.Order_Product__r.Month_Duration__c) & ' Month(s) ', '')}
+                                                            {!IF(item.Order_Product__r.Duration_in_Days__c > 0, TEXT(item.Order_Product__r.Duration_in_Days__c) & ' Day(s)', '')}  -->
+                                                            {!IF(BLANKVALUE(item.Order_Product__r.Year_Duration__c, 0) > 0, 
+                                                                 TEXT(item.Order_Product__r.Year_Duration__c) & ' Year(s) ', '')}
+                                                            
+                                                            {!IF(BLANKVALUE(item.Order_Product__r.Month_Duration__c, 0) > 0, 
+                                                                 TEXT(item.Order_Product__r.Month_Duration__c) & ' Month(s) ', '')}
+                                                            
+                                                            {!IF(BLANKVALUE(item.Order_Product__r.Duration_in_Days__c, 0) > 0, 
+                                                                 TEXT(item.Order_Product__r.Duration_in_Days__c) & ' Day(s)', '')}
+                                                        </td> 
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td style="padding:4px 4px;color:#333;font-size:12px;">
+                                                            Period:
+                                                        </td>
+                                                        <td style="padding:4px 4px;color:#333;font-size:12px;">
+                                                            {!TEXT(item.Axolt__Order_Product__r.ServiceDate)} → {!TEXT(item.Axolt__Order_Product__r.EndDate)}
+                                                        </td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <!--<td style="padding:4px 4px;color:#333;font-size:12px;">
+                                                            Price / Month:
+                                                        </td>-->
+                                                        <td style="padding-top: 3px; color: #555;">Price/{!IF(item.Axolt__Product__r.QuantityUnitOfMeasure == 'Year', 'Year', 'Month')}:</td>
+                                                        <td style="padding:4px 4px;color:#333;font-size:12px;">
+                                                            <apex:outputText value="{!TEXT(item.Axolt__Order_Product__r.UnitPrice)}" />
+                                                        </td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td colspan="2" style="padding:4px 0;">
+                                                            <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                                                                <tr>
+                                                                    <td style="border-top:1px solid #dcdcdc;height:1px;font-size:1px;line-height:1px;">&nbsp;</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>
+                                                    <!-- missed out block -->
+                                                
+                                                    <tr style="background-color: #f7f8f9;">
+                                                        <td style="width:56%;padding: 5pt 5pt;font-size:12px; font-weight: bold;">
+                                                            Gross Amount (Qty × Price × Duration):
+                                                        </td>
+                                                        <td style="padding: 3pt 5pt;font-size:12px; text-align: left;">
+                                                            <!-- {!RelatedTo.CurrencyIsoCode} &nbsp;-->
+                                                            <apex:outputText value="{0,number,###,##0.00}">
+                                                                <apex:param value="{!item.Axolt__Sub_Total__c}" />
+                                                            </apex:outputText>
+                                                        </td>
+                                                    </tr>
+                                                
+                                                    <!--apex:outputText rendered="{!AND(NOT(ISBLANK(item.Axolt__Discount_Amount__c)), item.Axolt__Discount_Amount__c<> 0)}"-->
+                                                        <tr>
+                                                            <td style="width:37%;padding: 3pt 5pt; font-size:12px;border-top: 1px dashed #DDD;">
+                                                                Discount:
+                                                            </td>
+                                                            <td style="padding: 3pt 5pt; text-align:left; font-size:12px;border-top: 1px dashed #ddd;">
+                                                               <!-- {!RelatedTo.CurrencyIsoCode} &nbsp;-->
+                                                                <apex:outputText value="{0,number,###,##0.00}">
+                                                                    <apex:param value="{!item.Axolt__Discount_Amount__c}" />
+                                                                </apex:outputText>
+                                                            </td>
+                                                        </tr>
+                                                    <!--/apex:outputText-->
+                                                
+                                                    <!--apex:outputText rendered="{!NOT(ISNULL(item.Axolt__VAT_Amount__c))}"-->
+                                                        <tr>
+                                                            <td style="width:37%;padding: 3pt 5pt;font-size:12px;">
+                                                                {!CASE(RelatedTo.CurrencyIsoCode, 'CAD', 'HST', 'USD', 'Sales Tax', 'VAT')} ({!item.Axolt__Order_Product__r.Axolt__VAT_Percentage__c}%):
+                                                               <!-- VAT ({!item.Axolt__Order_Product__r.Axolt__VAT_Percentage__c}%): -->
+                                                            </td>
+                                                            <td style="padding: 3pt 5pt; text-align: left;font-size:12px;">
+                                                               <!-- {!RelatedTo.CurrencyIsoCode} &nbsp;-->
+                                                                <apex:outputText value="{0,number,###,##0.00}">
+                                                                    <apex:param value="{!item.Axolt__Total_Tax__c}" />
+                                                                </apex:outputText>
+                                                            </td>
+                                                        </tr>
+
+                                                    <!-- Net Amount row (bold like screenshot summary line) -->
+                                                    <tr>
+                                                        <td style="padding:6px 4px;font-weight:700;color:#111;font-size:12px;">
+                                                            Net Amount:
+                                                        </td>
+                                                        <td style="padding:6px 4px;font-weight:700;color:#111;font-size:12px;">
+                                                            <!--<apex:outputText value="{!TEXT(item.Axolt__Total_Price__c)}" />-->
+                                                            <apex:outputText value="{0,number,#,##0.00}">
+                                                                <apex:param value="{!item.Axolt__Total_Price__c}" />
+                                                            </apex:outputText>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                    <td style="border-bottom:1px solid #e7e7e7;">&nbsp;</td>
+                   <td style="border-bottom:1px solid #e7e7e7;">&nbsp;</td>
+                    <td style="border-bottom:1px solid #e7e7e7;">&nbsp;</td>
+                </tr>
+            </apex:outputText>
+
+            <apex:variable var="subTotal" value="{!subTotal + ((item.Axolt__Base_Price__c/item.Axolt__Quantity__c)*(item.Axolt__Quantity__c - item.Axolt__Return_Quantity__c))}" />
+            <apex:variable var="discount" value="{!discount + ((item.Axolt__Discount_Amount__c/item.Axolt__Quantity__c)*(item.Axolt__Quantity__c - item.Axolt__Return_Quantity__c))}" />
+            <apex:variable var="TotalVat" value="{!TotalVat + ((item.Axolt__VAT_Amount__c/item.Axolt__Quantity__c)*(item.Axolt__Quantity__c - item.Axolt__Return_Quantity__c))}" />
+            <apex:variable var="TotalTax" value="{!TotalTax + ((item.Axolt__Other_Tax__c/item.Axolt__Quantity__c)*(item.Axolt__Quantity__c - item.Axolt__Return_Quantity__c))}" />
+            <apex:variable var="itemCounter" value="{!itemCounter + 1}" />
+
+        </apex:repeat>
+    </tbody>
+</table><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                       
+                        <apex:variable var="subTotal" value="{!subTotal}" />
+                        <apex:variable var="discount" value="{!discount}" />
+                        <apex:variable var="TotalVat" value="{!TotalVat}" />
+                        <apex:variable var="TotalTax" value="{!TotalTax}" />
+                        <tr>
+                            <td width="50%">&nbsp;</td>
+                            <td width="24%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333;padding:4px;text-align:right; "><strong>Sub Total:</strong></td>
+                            <td width="23%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; padding-left:5px;text-align:right; "> <!--<apex:outputText value="{!relatedTo.Order_S__r.Axolt__Sub_Total2__c}" />-->
+                                <apex:outputText value="{0,number,#,##0.00}">
+                                    <apex:param value="{!relatedTo.Order_S__r.Axolt__Sub_Total2__c}" />
+                                </apex:outputText>
+                             </td>
+                            <td width="3%">&nbsp;</td>
+                        </tr>
+                        <tr rendered="{!NOT(ISBLANK(RelatedTo.Order_S__r.Axolt__TotalDiscount__c))}">
+                            <td width="50%">&nbsp;</td>
+                            <td width="24%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333;padding:4px;text-align:right; "><strong>Discounts:</strong></td>
+                            <td width="23%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333;padding:4px;padding-left:5px;text-align:right; "> <!--<apex:outputText value="{!relatedTo.Order_S__r.Axolt__TotalDiscount__c}"/>-->
+                                <apex:outputText value="{0,number,#,##0.00}">
+                                    <apex:param value="{!relatedTo.Order_S__r.Axolt__TotalDiscount__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>&nbsp;</td> 
+                        </tr>
+                        <tr rendered="{!NOT(ISBLANK(RelatedTo.Axolt__Tax__c))}">
+                            <td width="50%">&nbsp;</td>
+                            <td width="24%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333;padding:4px;text-align:right; ">
+                                <strong><!--Vat/Tax:-->{!CASE(RelatedTo.CurrencyIsoCode, 'CAD', 'HST', 'USD', 'Sales Tax', 'VAT')}:</strong></td>
+                            <td width="23%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; padding-left:5px; text-align:right;">
+                                <apex:outputText value="{0, number, 0.000}">
+                                    <apex:param value="{!relatedTo.Order_S__r.Axolt__Total_Tax_Amount__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>&nbsp;</td> 
+                        </tr>
+                        
+                         <tr rendered="{!NOT(ISBLANK(RelatedTo.Axolt__Sales_Invoice_Percentage__c))}">
+                            <td width="50%">&nbsp;</td>
+                            <td width="24%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333;padding:4px;text-align:right; ">
+                                <strong>Invoice Amount Percentage:</strong></td>
+                            <td width="23%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; padding-left:5px; text-align:right;">
+                                <apex:outputText value="{0, number, 0'%'}">
+                                    <apex:param value="{!relatedTo.Axolt__Sales_Invoice_Percentage__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>&nbsp;</td> 
+                        </tr>
+                        
+                        <!--<tr>
+                            <td width="50%">&nbsp;</td>
+                            <td width="14%" style="font-family: 'Open Sans', sans-serif; font-size:14px; color:#333333; padding:4px; text-align:right;">
+                                <strong>Shipping Amount</strong>
+                            </td>
+                            <td width="13%" style="font-family: 'Open Sans', sans-serif; font-size:14px; color:#333333; padding:4px; padding-left:5px; text-align:right; ">
+                                <apex:outputText value="{!RelatedTo.Order_S__r.Axolt__Total_Shipping_Amount__c}"/>
+                            </td>
+                            <td>&nbsp;</td>
+                        </tr>-->
+                        <tr rendered="{!NOT(ISBLANK(RelatedTo.Axolt__Invoice_Amount__c))}">
+                            <td width="50%">&nbsp;</td>
+                            <td width="24%" bgcolor="#f7f7f7" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; text-align:right;">
+                                <strong>Total Amount:</strong>
+                            </td>
+                            <td width="23%" bgcolor="#f7f7f7" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; padding-left:5px; text-align:right; ">
+                                {!RelatedTo.CurrencyIsoCode} &nbsp;
+                                <!--<apex:outputText value="{!RelatedTo.Order_S__r.Axolt__Order_Amount__c}"/>-->
+                                <apex:outputText value="{0,number,#,##0.00}">
+                                 <!--   <apex:param value="{!relatedTo.Order_S__r.Axolt__Order_Amount__c}" />  -->
+                                 <apex:param value="{!relatedTo.Axolt__Invoice_Amount__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        
+                       <tr rendered="{!NOT(ISBLANK(RelatedTo.Axolt__Paid_Amount__c))}">
+                            <td width="50%">&nbsp;</td>
+                            <td width="24%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; text-align:right;">
+                                <strong>Paid Amount:</strong>
+                            </td>
+                            <td width="13%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; padding-left:5px; text-align:right; ">
+                                <!--<apex:outputText value="{!RelatedTo.Axolt__Paid_Amount__c}"/>-->
+                                <apex:outputText value="{0,number,#,##0.00}">
+                                    <apex:param value="{!RelatedTo.Axolt__Paid_Amount__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <!--Added this new Feild -->
+                        <tr rendered="{!NOT(ISBLANK(RelatedTo.Axolt__Paid_Amount_Applied__c))}">
+                            <td width="50%">&nbsp;</td>
+                            <td width="24%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; text-align:right;">
+                                <strong>Paid Amount Applied:</strong>
+                            </td>
+                            <td width="13%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; padding-left:5px; text-align:right; ">
+                                <!--<apex:outputText value="{!RelatedTo.Axolt__Paid_Amount_Applied__c}"/>-->
+                                <apex:outputText value="{0,number,#,##0.00}">
+                                    <apex:param value="{!RelatedTo.Axolt__Paid_Amount_Applied__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>&nbsp;</td>
+                        </tr>        
+                        <tr>
+                            <td width="50%">&nbsp;</td>
+                            <td width="24%" style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; text-align:right; padding:4px; ">
+                                <strong>Total Due:</strong>
+                            </td>
+                            <td width="23%"  style="font-family: 'Open Sans', sans-serif; font-size:12px; color:#333333; padding:4px; padding-left:5px; text-align:right; ">
+                                
+                                <!--<apex:outputText value="{!RelatedTo.Axolt__Total_Due__c}"/>-->
+                                <apex:outputText value="{0,number,#,##0.00}">
+                                    <apex:param value="{!RelatedTo.Axolt__Total_Due__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <apex:variable var="subTotal" value="{!subTotal}" />
+                        <apex:variable var="discount" value="{!discount}" />
+                        <apex:variable var="TotalVat" value="{!TotalVat}" />
+                        <apex:variable var="TotalTax" value="{!TotalTax}" />
+                    </table>
+                    
+                    <br/>
+                    
+                  
+                   
+                    
+               <!-- Payment Details Section -->
+<div style="margin-top:6px; font-family:'Open Sans', sans-serif; page-break-inside:avoid;">
+
+    <div style="font-size:14px; font-weight:bold; margin-bottom:6px; color:#333;">
+        Payment Details
+    </div>
+    
+    <!-- Payment details per currency: static blocks (not formula strings) so the Salesforce template save check does not misread them -->
+    <apex:outputPanel layout="none" rendered="{!RelatedTo.CurrencyIsoCode == 'GBP'}">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="font-size:10px; background-color:#fafafa; border:1px solid #e0e0e0; border-collapse:collapse;">
+        <tr><td style="padding:5px 8px; color:#555; width:160px;">Bank Name:</td><td style="padding:5px 8px; font-weight:bold;">HSBC UK</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">Sort Code:</td><td style="padding:5px 8px; font-weight:bold;">40-07-04</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">Account Number:</td><td style="padding:5px 8px; font-weight:bold;">22012448</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">BIC/SWIFT Code:</td><td style="padding:5px 8px; font-weight:bold;">MIDLGB2142V</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">IBAN:</td><td style="padding:5px 8px; font-weight:bold;">GB46MIDL40070422012448</td></tr>
+    </table>
+    </apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!RelatedTo.CurrencyIsoCode == 'USD'}">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="font-size:10px; background-color:#fafafa; border:1px solid #e0e0e0; border-collapse:collapse;">
+        <tr><td style="padding:5px 8px; color:#555; width:160px;">Account Holder:</td><td style="padding:5px 8px; font-weight:bold;">Axolt Ltd</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">Account Number:</td><td style="padding:5px 8px; font-weight:bold;">8310029012</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">Wire Routing Number:</td><td style="padding:5px 8px; font-weight:bold;">026073150</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">SWIFT/BIC:</td><td style="padding:5px 8px; font-weight:bold;">CMFGUS33</td></tr>
+    </table>
+    </apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!RelatedTo.CurrencyIsoCode == 'EUR'}">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="font-size:10px; background-color:#fafafa; border:1px solid #e0e0e0; border-collapse:collapse;">
+        <tr><td style="padding:5px 8px; color:#555; width:160px;">Account Name:</td><td style="padding:5px 8px; font-weight:bold;">AXOLT LTD</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">IBAN:</td><td style="padding:5px 8px; font-weight:bold;">BE73967031932160</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">SWIFT/BIC:</td><td style="padding:5px 8px; font-weight:bold;">TRWIBEB1XXX</td></tr>
+    </table>
+    </apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!RelatedTo.CurrencyIsoCode == 'CAD'}">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="font-size:10px; background-color:#fafafa; border:1px solid #e0e0e0; border-collapse:collapse;">
+        <tr><td style="padding:5px 8px; color:#555; width:160px;">Bank Name:</td><td style="padding:5px 8px; font-weight:bold;">TD Canada Trust</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">Institution Number:</td><td style="padding:5px 8px; font-weight:bold;">004</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">Transit Number:</td><td style="padding:5px 8px; font-weight:bold;">92800</td></tr>
+        <tr><td style="padding:5px 8px; color:#555;">Account Number:</td><td style="padding:5px 8px; font-weight:bold;">5240591</td></tr>
+    </table>
+    </apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!NOT(OR(RelatedTo.CurrencyIsoCode == 'GBP', RelatedTo.CurrencyIsoCode == 'USD', RelatedTo.CurrencyIsoCode == 'EUR', RelatedTo.CurrencyIsoCode == 'CAD'))}">
+    <p style="font-size:10px; color:#777; margin:0;">No payment details available for this currency.</p>
+    </apex:outputPanel>
+    
+                    <apex:outputPanel layout="none" rendered="{!relatedTo.Axolt__Payment_Link__c != null}">
+                        <div style="background-color: #f7fbff; border: 1px solid #d1e7ff; padding: 10px; border-radius: 5px;">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td valign="middle" style="padding-right: 15px;">
+                                        <div style="font-size: 13px; font-weight: bold; color: #0052cc; margin-bottom: 5px;">
+                                            Prefer a faster way?
+                                        </div>
+                                        <div style="font-size: 12px; color: #333; margin-bottom: 10px;">
+                                            Scan this QR code with your mobile device to pay instantly.
+                                        </div>
+                                        <a href="{!relatedTo.Payment_Link__c}" rel="noopener noreferrer" target="_blank" style="font-size: 12px; color: #0052cc; font-weight: bold; text-decoration: underline;">
+                                            Or click here to pay online
+                                        </a>
+                                    </td>
+                                    <td width="100" align="center">
+                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data={!URLENCODE(relatedTo.Payment_Link__c)}" 
+                                             alt="Scan to Pay" 
+                                             width="100" 
+                                             height="100" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </apex:outputPanel>
+
+
+     <div style="margin-top:6px; font-size:12px;">
+        <strong>Payment Terms:</strong> Please pay amount within 30 days
+    </div>
+
+</div>
+            
+                     
+
+                    
+                   
+                </div>
+            </body>
+        </html>
+    </messaging:htmlEmailBody>
+</messaging:emailTemplate>
