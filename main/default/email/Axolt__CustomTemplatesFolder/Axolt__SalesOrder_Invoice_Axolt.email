@@ -157,8 +157,12 @@
             </head>
           
             <style>
+                /* Fluid width: a fixed 800px (+20px padding) is wider than the
+                   PDF page's printable area, so the right side got clipped in
+                   the attachment. max-width keeps the 800px cap in email clients. */
                 .wrapper{
-                    width:800px;
+                    width:auto;
+                    max-width:800px;
                     margin:0 auto;
                     box-shadow: 0 2px 7px rgba(0,0,0,0.10), 0 3px 6px rgba(0,0,0,0.10);
                     padding:10px;   
