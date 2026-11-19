@@ -202,7 +202,10 @@
 
         <td width="30%" valign="top" align="right" style="padding:10px;">
             <!--<apex:image url="{!$Label.axolt__CompanyLogo}"  height="85"/>-->
-            <apex:image url="https://axolt--axolt.vf.force.com/resource/1762841961000/Axolt__CompanyLogo"  height="85"/>
+            <!-- Must be a public (no-login) URL: the vf.force.com static resource URL only loads for users with an active Salesforce session.
+                 Served publicly via the org's Salesforce Site domain. Fallback (Externally Available Document):
+                 https://axolt.file.force.com/servlet/servlet.ImageServer?id=015N1000000tXkvIAE&oid=00D20000000M5qqEAC -->
+            <apex:image url="https://axolt.my.salesforce-sites.com/resource/Axolt__CompanyLogo"  height="85"/>
         </td>
     </tr>
 </table>
