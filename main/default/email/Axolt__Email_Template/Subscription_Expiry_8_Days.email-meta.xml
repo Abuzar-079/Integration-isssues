@@ -11,7 +11,7 @@
         <namespace>sfLma</namespace>
     </packageVersions>
     <style>none</style>
-    <subject>Subscription Expiration Reminder</subject>
+    <subject>Subscription Expiration Reminder: {!SUBSTITUTE(relatedTo.sfLma__Package__r.Name, '_', ' ')} ({!relatedTo.Name})</subject>
     <type>visualforce</type>
     <uiType>Aloha</uiType>
 </EmailTemplate>

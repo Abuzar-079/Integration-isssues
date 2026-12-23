@@ -1,294 +1,109 @@
-<messaging:emailTemplate subject="Subscription Expiration Reminder" recipientType="Lead" relatedToType="sfLma__License__c">
+<messaging:emailTemplate subject="Subscription Expiration Reminder: {!SUBSTITUTE(relatedTo.sfLma__Package__r.Name, '_', ' ')} ({!relatedTo.Name})" recipientType="Lead" relatedToType="sfLma__License__c">
     <messaging:htmlEmailBody >
+        <html>
         <head>
-            <!--[if gte mso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
             <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
-            <meta content="width=device-width" name="viewport"/>
-            <!--[if !mso]><!-->
-            <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
-            <!--<![endif]-->
-            <title>Contract Expiration Reminder</title>
-            <!--[if !mso]><!-->
-            <!--<![endif]-->
+            <meta content="width=device-width, initial-scale=1" name="viewport"/>
+            <title>Subscription Expiration Reminder</title>
             <style type="text/css">
-                body {
-                    margin: 0;
-                    padding: 0;
-                }
-                table,
-                td,
-                tr {
-                    vertical-align: top;
-                    border-collapse: collapse;
-                }
-
-                * {
-                    line-height: inherit;
-                }
-
-                a[x-apple-data-detectors=true] {
-                    color: inherit !important;
-                    text-decoration: none !important;
-                }
-            </style>
-            <style id="media-query" type="text/css">
-                @media (max-width: 660px) {
-                    .block-grid,
-                    .col {
-                        min-width: 320px !important;
-                        max-width: 100% !important;
-                        display: block !important;
-                    }
-
-                    .block-grid {
-                        width: 100% !important;
-                    }
-
-                    .col {
-                        width: 100% !important;
-                    }
-
-                    .col>div {
-                        margin: 0 auto;
-                    }
-
-                    img.fullwidth,
-                    img.fullwidthOnMobile {
-                        max-width: 100% !important;
-                    }
-
-                    .no-stack .col {
-                        min-width: 0 !important;
-                        display: table-cell !important;
-                    }
-
-                    .no-stack.two-up .col {
-                        width: 50% !important;
-                    }
-
-                    .no-stack .col.num4 {
-                        width: 33% !important;
-                    }
-
-                    .no-stack .col.num8 {
-                        width: 66% !important;
-                    }
-
-                    .no-stack .col.num4 {
-                        width: 33% !important;
-                    }
-
-                    .no-stack .col.num3 {
-                        width: 25% !important;
-                    }
-
-                    .no-stack .col.num6 {
-                        width: 50% !important;
-                    }
-
-                    .no-stack .col.num9 {
-                        width: 75% !important;
-                    }
-
-                    .video-block {
-                        max-width: none !important;
-                    }
-
-                    .mobile_hide {
-                        min-height: 0px;
-                        max-height: 0px;
-                        max-width: 0px;
-                        display: none;
-                        overflow: hidden;
-                        font-size: 0px;
-                    }
-
-                    .desktop_hide {
-                        display: block !important;
-                        max-height: none !important;
-                    }
+                body { margin: 0; padding: 0; }
+                table { border-collapse: separate; }
+                @media (max-width: 620px) {
+                    .card { width: 100% !important; }
+                    .pad { padding-left: 20px !important; padding-right: 20px !important; }
                 }
             </style>
         </head>
-        <body class="clean-body" style="margin: 0; padding: 0; -webkit-text-size-adjust: 100%; background-color: #f1f1f1;">
-            <table bgcolor="#f1f1f1" cellpadding="0" cellspacing="0" class="nl-container" role="presentation" style="table-layout: fixed; vertical-align: top; min-width: 320px; Margin: 0 auto; border-spacing: 0; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color: #f1f1f1; width: 100%;" valign="top" width="100%">
-                <tbody>
-                    <tr style="vertical-align: top;" valign="top">
-                        <td style="word-break: break-word; vertical-align: top;" valign="top">
-                            <div style="background-color:transparent;">
-                                <div class="block-grid" style="Margin: 0 auto; min-width: 320px; max-width: 640px; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; background-color: #f1f1f1;">
-                                    <div style="border-collapse: collapse;display: table;width: 100%;background-color:#f1f1f1;">
-                                        <div class="col num12" style="min-width: 320px; max-width: 640px; display: table-cell; vertical-align: top; width: 640px;">
-                                            <div style="width:100% !important;">
-                                                <div style="border-top:0px solid transparent; border-left:0px solid transparent; border-bottom:0px solid transparent; border-right:0px solid transparent; padding-top:5px; padding-bottom:5px; padding-right: 0px; padding-left: 0px;">
-                                                    <table border="0" cellpadding="0" cellspacing="0" class="divider" role="presentation" style="table-layout: fixed; vertical-align: top; border-spacing: 0; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; min-width: 100%; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" valign="top" width="100%">
-                                                        <tbody>
-                                                            <tr style="vertical-align: top;" valign="top">
-                                                                <td class="divider_inner" style="word-break: break-word; vertical-align: top; min-width: 100%; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;" valign="top">
-                                                                    <table align="center" border="0" cellpadding="0" cellspacing="0" class="divider_content" height="0" role="presentation" style="table-layout: fixed; vertical-align: top; border-spacing: 0; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-top: 0px solid transparent; height: 0px; width: 100%;" valign="top" width="100%">
-                                                                        <tbody>
-                                                                            <tr style="vertical-align: top;" valign="top">
-                                                                                <td height="0" style="word-break: break-word; vertical-align: top; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" valign="top"><span></span></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="background-color:transparent;">
-                                <div class="block-grid" style="Margin: 0 auto; min-width: 320px; max-width: 640px; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; background-color: #ffffff;">
-                                    <div style="border-collapse: collapse;display: table;width: 100%;background-color:#ffffff;">
-                                        <div class="col num12" style="min-width: 320px; max-width: 640px; display: table-cell; vertical-align: top; width: 640px;">
-                                            <div style="width:100% !important;">
-                                                <div style="border-top:0px solid transparent; border-left:0px solid transparent; border-bottom:0px solid transparent; border-right:0px solid transparent; padding-top:15px; padding-bottom:15px; padding-right: 0px; padding-left: 0px;">
-                                                    <div align="left" class="img-container left autowidth" style="padding-right: 0px;padding-left: 0px;">
-                                                        <apex:image url="https://aqxolt.file.force.com/servlet/servlet.ImageServer?id=015N1000000tXkv&oid=00D20000000M5qq" alt="Aqxolt Logo" style="align:center; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width:200px; display: block;" styleClass="center autowidth" height="36" width="65" />
-                                                        <!--apex:image url="https://aqxolt--c.documentforce.com/servlet/servlet.ImageServer?id=0154G000007KHeK&oid=00D20000000M5qq&lastMod=1629957571000" alt="Aqxolt Logo" style="align:center; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width:200px; display: block;" styleClass="center autowidth" height="36" width="65" /-->
-                                                        <!-- <img align="center" alt="Logo" border="0" class="center autowidth" src="images/aqxolt.png" style="text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width:200px; display: block;" title="Logo" width="65"/> -->
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="background-color:transparent;">
-                                <div class="block-grid two-up" style="Margin: 0 auto; min-width: 320px; max-width: 640px; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; background-color: #ffffff;">
-                                    <div style="border-collapse: collapse;display: table;width: 100%;background-color:#ffffff;">
-                                        <div class="col num6" style="min-width: 350px; max-width: 350px; display: table-cell; vertical-align: top; width: 350px;">
-                                            <div style="width:100% !important;">
-                                                <div style="border-top:0px solid transparent; border-left:0px solid transparent; border-bottom:0px solid transparent; border-right:0px solid transparent; padding-top:10px; padding-bottom:5px; padding-right: 35px; padding-left: 35px;">
-                                                    <div style="color:#0e72c1;font-family:Poppins, Arial, Helvetica, sans-serif;line-height:1.2;padding-top:10px;padding-right:0px;padding-bottom:10px;padding-left:0px;">
-                                                        <div style="font-size: 14px; line-height: 1.2; color: #0e72c1; font-family: Poppins, Arial, Helvetica, sans-serif; mso-line-height-alt: 17px;">
-                                                            <p style="font-size: 28px; line-height: 1.2; word-break: break-word; mso-line-height-alt: 36px; margin: 0;">
-                                                                <span style="font-size: 28px;">
-                                                                    <strong>This is to inform that your subscription will be expiring in 45 Days</strong>
-                                                                </span>
-                                                            </p>
-                                                            <br/>
-                                                            <p style="font-size: 18px; line-height: 1.2; word-break: break-word; mso-line-height-alt: 36px; margin: 0;">
-                                                                <span style="font-size: 18px;color:#333;">
-                                                                    <strong>
-                                                                        Have Questions about contract upgrading for
-                                                                        <apex:outputPanel rendered="{!if(OR(relatedTo.sfLma__Package__r.Name == 'ERP MARK 7' || relatedTo.sfLma__Package__c == 'ERP_MARK7'), true, false)}">
-                                                                        ERP MARK 7?
-                                                                        </apex:outputPanel>
-                                                                        <apex:outputPanel rendered="{!if(relatedTo.sfLma__Package__r.Name == 'Bookingkare', true, false)}">
-                                                                        Bookingkare?
-                                                                        </apex:outputPanel>
-                                                                        <apex:outputPanel rendered="{!if(relatedTo.sfLma__Package__r.Name == 'Barcode Zone', true, false)}">
-                                                                        Barcode Zone?
-                                                                        </apex:outputPanel>
-                                                                    </strong>
-                                                                </span>
-                                                            </p>
-                                                            <p style="color:#333;">Our Support team can answer any question about subscription upgrading.<br/>
-                                                                Email: support@axolt.com<br/>
-                                                                Phone: +44 (0) 845 643 5177
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                    <div style="color:#0e72c1;font-family:Poppins, Arial, Helvetica, sans-serif;line-height:1.2;padding-top:5px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
-                                                        <div style="font-size: 14px; line-height: 1.2; color: #0e72c1; font-family: Poppins, Arial, Helvetica, sans-serif; mso-line-height-alt: 17px;">
-                                                        </div>
-                                                    </div>
-                                                    <div align="left" class="button-container" style="padding-top:0px;padding-right:0px;padding-bottom:10px;padding-left:0px;">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col num6" style="min-width: 250px; max-width: 250px; display: table-cell; vertical-align: top; width: 250px;">
-                                            <div style="width:100% !important;">
-                                                <div style="border-top:0px solid transparent; border-left:0px solid transparent; border-bottom:0px solid transparent; border-right:0px solid transparent; padding-top:10px; padding-bottom:0px; padding-right: 0px; padding-left: 0px;">
-                                                    <div align="right" class="img-container right autowidth" style="padding-right: 0px;padding-left: 0px;">
-                                                    <!--apex:image url="https://aqxolt.file.force.com/servlet/servlet.ImageServer?id=015N1000000tXkv&oid=00D20000000M5qq" alt="Image" styleClass="right autowidth" style="align:right; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 210px; float: none; display: block;margin-right: 74px;opacity: .3;"  width="254" /-->
-                                                        <!--apex:image url="https://aqxolt--c.documentforce.com/servlet/servlet.ImageServer?id=0154G000006UXRi&oid=00D20000000M5qq&lastMod=1595494784000" alt="Image" styleClass="right autowidth" style="align:right; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 210px; float: none; display: block;margin-right: 74px;opacity: .3;"  width="254" /-->
-                                                        <!-- <img align="right" alt="Image" border="0" class="right autowidth" src="images/contract-480x478.jpg" style="text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 320px; float: none; display: block;" title="Image" width="254"/> -->
-                                                        <!-- <apex:image url="https://aqxolt--c.documentforce.com/servlet/servlet.ImageServer?id=0154G000006UVzJ&oid=00D20000000M5qq&lastMod=1514987818000" alt="Image" styleClass="right autowidth" style="align:right; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 210px; float: none; display: block;margin-right: 74px;opacity: .3;" width="154" />
-                                                        <img align="right" alt="Image" border="0" class="right autowidth" src="images/business-logo-1.png" style="text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 210px; float: none; display: block;margin-right: 74px;opacity: .3;" title="Image" width="154"/> -->
-                                                        
-                                                        <apex:outputPanel rendered="{!if(OR(relatedTo.sfLma__Package__r.Name == 'ERP MARK 7' || relatedTo.sfLma__Package__r.Name == 'ERP_MARK7'), true, false)}">
-                                                            <apex:image url="https://aqxolt--c.documentforce.com/servlet/servlet.ImageServer?id=0154G000006UVzO&oid=00D20000000M5qq&lastMod=1591021145000" alt="Image" styleClass="right autowidth" style="align:right; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 210px; float: none; display: block;margin-right: 74px;opacity: .3;" width="100" />
-                                                        </apex:outputPanel>
-                                                        <apex:outputPanel rendered="{!if(relatedTo.sfLma__Package__r.Name == 'Bookingkare', true, false)}">
-                                                            <apex:image url="https://aqxolt--c.documentforce.com/servlet/servlet.ImageServer?id=0154G000006UVzO&oid=00D20000000M5qq&lastMod=1591021145000" alt="Image" styleClass="right autowidth" style="align:right; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 210px; float: none; display: block;margin-right: 74px;opacity: .3;" width="100" />
-                                                            <apex:image url="https://aqxolt--c.documentforce.com/servlet/servlet.ImageServer?id=0154G000006UVzJ&oid=00D20000000M5qq&lastMod=1514987818000" alt="Image" styleClass="right autowidth" style="align:right; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 210px; float: none; display: block;margin-right: 74px;opacity: .3;" width="154" />
-                                                        </apex:outputPanel>
-                                                        <apex:outputPanel rendered="{!if(relatedTo.sfLma__Package__r.Name == 'Barcode Zone', true, false)}">
-                                                            <apex:image url="https://aqxolt--c.documentforce.com/servlet/servlet.ImageServer?id=0154G000006UXRO&oid=00D20000000M5qq&lastMod=1595491695000" alt="Image" styleClass="right autowidth" style="align:right; border:0; text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; border: 0; width: 100%; max-width: 210px; float: none; display: block;margin-right: 74px;opacity: .3;" width="124" />
-                                                        </apex:outputPanel>
-                                                        
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="background-color:transparent;">
-                                <div class="block-grid" style="Margin: 0 auto; min-width: 320px; max-width: 640px; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; background-color: #f1f1f1;">
-                                    <div style="border-collapse: collapse;display: table;width: 100%;background-color:#f5f5f5;">
-                                        <div class="col num12" style="min-width: 320px; max-width: 640px; display: table-cell; vertical-align: top; width: 640px;">
-                                            <div style="width:100% !important;">
-                                                <div style="border-top:0px solid transparent; border-left:0px solid transparent; border-bottom:0px solid transparent; border-right:0px solid transparent; padding-top:5px; padding-bottom:5px; padding-right: 0px; padding-left: 0px;">
-                                                    <table border="0" cellpadding="0" cellspacing="0" class="divider" role="presentation" style="table-layout: fixed; vertical-align: top; border-spacing: 0; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; min-width: 100%; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" valign="top" width="100%">
-                                                        <tr>
-                                                            <td>
-                                                                <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                                                                    <tr>
-                                                                        <td align="center" style="font-size:10px;color:#949494;text-transform:none;font-family: 'Open Sans',Arial, Helvetica, sans-serif;padding:10px;">
-                                                                            Please don't reply to this email.&nbsp;This is an automatically generated email <br/>
-                                                                            © All rights reserved by Axolt
-                                                                        </td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="background-color:transparent;">
-                                <div class="block-grid" style="Margin: 0 auto; min-width: 320px; max-width: 640px; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; background-color: #f1f1f1;">
-                                    <div style="border-collapse: collapse;display: table;width: 100%;background-color:#f1f1f1;">
-                                        <div class="col num12" style="min-width: 320px; max-width: 640px; display: table-cell; vertical-align: top; width: 640px;">
-                                            <div style="width:100% !important;">
-                                                <div style="border-top:0px solid transparent; border-left:0px solid transparent; border-bottom:0px solid transparent; border-right:0px solid transparent; padding-top:15px; padding-bottom:15px; padding-right: 0px; padding-left: 0px;">
-                                                    <table border="0" cellpadding="0" cellspacing="0" class="divider" role="presentation" style="table-layout: fixed; vertical-align: top; border-spacing: 0; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; min-width: 100%; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" valign="top" width="100%">
-                                                        <tbody>
-                                                            <tr style="vertical-align: top;" valign="top">
-                                                                <td class="divider_inner" style="word-break: break-word; vertical-align: top; min-width: 100%; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;" valign="top">
-                                                                    <table align="center" border="0" cellpadding="0" cellspacing="0" class="divider_content" height="0" role="presentation" style="table-layout: fixed; vertical-align: top; border-spacing: 0; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-top: 0px solid transparent; height: 0px; width: 100%;" valign="top" width="100%">
-                                                                        <tbody>
-                                                                            <tr style="vertical-align: top;" valign="top">
-                                                                                <td height="0" style="word-break: break-word; vertical-align: top; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" valign="top"><span></span></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
+        <body style="margin:0;padding:0;background-color:#f3f4f6;-webkit-text-size-adjust:100%;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f4f6" style="background-color:#f3f4f6;">
+                <tr>
+                    <td align="center" style="padding:32px 12px;">
+                        <table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:600px;max-width:600px;background-color:#ffffff;border-top:4px solid #c8322d;">
+                            <!-- Logo and days remaining -->
+                            <tr>
+                                <td class="pad" style="padding:28px 40px 20px 40px;">
+                                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                        <tr>
+                                            <td align="left" valign="middle">
+                                                <apex:image url="https://axolt.file.force.com/servlet/servlet.ImageServer?id=015N1000000tXkv&oid=00D20000000M5qq" alt="Axolt" width="88" height="70" style="display:block;border:0;width:88px;height:70px;"/>
+                                            </td>
+                                            <td align="right" valign="middle" style="font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#c8322d;font-weight:bold;">
+                                                <apex:outputPanel layout="none" rendered="{!relatedTo.sfLma__Expiration__c > TODAY()}">
+                                                    <apex:outputText value="{0,number,0}"><apex:param value="{!relatedTo.sfLma__Expiration__c - TODAY()}"/></apex:outputText>&nbsp;{!IF(relatedTo.sfLma__Expiration__c - TODAY() = 1, 'day', 'days')} remaining
+                                                </apex:outputPanel>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- Heading and message -->
+                            <tr>
+                                <td class="pad" style="padding:8px 40px 0 40px;font-family:Arial, Helvetica, sans-serif;color:#1f2937;">
+                                    <h1 style="margin:0 0 20px 0;font-family:Arial, Helvetica, sans-serif;font-size:24px;line-height:32px;font-weight:bold;color:#1f2937;">Your {!SUBSTITUTE(relatedTo.sfLma__Package__r.Name, '_', ' ')} license expires on <span style="white-space:nowrap;"><apex:outputText value="{0,date,d MMMM yyyy}"><apex:param value="{!relatedTo.sfLma__Expiration__c}"/></apex:outputText></span></h1>
+                                    <p style="margin:0 0 14px 0;font-size:15px;line-height:24px;color:#374151;">Dear {!IF(ISBLANK(relatedTo.sfLma__Lead__r.Name), IF(ISBLANK(relatedTo.sfLma__Contact__r.Name), 'Customer', relatedTo.sfLma__Contact__r.Name), relatedTo.sfLma__Lead__r.Name)},</p>
+                                    <p style="margin:0 0 24px 0;font-size:15px;line-height:24px;color:#374151;">This is a reminder that the license below is due to expire soon.</p>
+                                </td>
+                            </tr>
+                            <!-- License details -->
+                            <tr>
+                                <td class="pad" style="padding:0 40px 24px 40px;">
+                                    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f9fafb" style="background-color:#f9fafb;border:1px solid #e5e7eb;">
+                                        <apex:outputPanel layout="none" rendered="{!OR(NOT(ISBLANK(relatedTo.sfLma__Account__r.Name)), NOT(ISBLANK(relatedTo.sfLma__Lead__r.Company)))}">
+                                        <tr>
+                                            <td width="38%" valign="top" style="padding:14px 18px;border-bottom:1px solid #e5e7eb;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#6b7280;">Customer</td>
+                                            <td valign="top" style="padding:14px 18px;border-bottom:1px solid #e5e7eb;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#1f2937;font-weight:bold;word-break:break-word;">{!IF(ISBLANK(relatedTo.sfLma__Account__r.Name), relatedTo.sfLma__Lead__r.Company, relatedTo.sfLma__Account__r.Name)}</td>
+                                        </tr>
+                                        </apex:outputPanel>
+                                        <tr>
+                                            <td width="38%" valign="top" style="padding:14px 18px;border-bottom:1px solid #e5e7eb;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#6b7280;">Package</td>
+                                            <td valign="top" style="padding:14px 18px;border-bottom:1px solid #e5e7eb;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#1f2937;font-weight:bold;word-break:break-word;">{!SUBSTITUTE(relatedTo.sfLma__Package__r.Name, '_', ' ')}</td>
+                                        </tr>
+                                        <tr>
+                                            <td width="38%" valign="top" style="padding:14px 18px;border-bottom:1px solid #e5e7eb;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#6b7280;">License number</td>
+                                            <td valign="top" style="padding:14px 18px;border-bottom:1px solid #e5e7eb;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#1f2937;font-weight:bold;word-break:break-word;">{!relatedTo.Name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td width="38%" valign="top" style="padding:14px 18px;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#6b7280;">Expiry date</td>
+                                            <td valign="top" style="padding:14px 18px;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:20px;color:#1f2937;font-weight:bold;word-break:break-word;"><apex:outputText value="{0,date,d MMMM yyyy}"><apex:param value="{!relatedTo.sfLma__Expiration__c}"/></apex:outputText></td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- Renewal -->
+                            <tr>
+                                <td class="pad" style="padding:0 40px 32px 40px;font-family:Arial, Helvetica, sans-serif;">
+                                    <p style="margin:0 0 20px 0;font-size:15px;line-height:24px;color:#374151;">To keep using {!SUBSTITUTE(relatedTo.sfLma__Package__r.Name, '_', ' ')} without interruption, please contact us to renew before this date.</p>
+                                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                        <tr>
+                                            <td align="center" bgcolor="#c8322d" style="background-color:#c8322d;border-radius:4px;">
+                                                <a href="mailto:support@axolt.com?subject=License%20renewal%20{!relatedTo.Name}" style="display:inline-block;padding:13px 26px;font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;">Contact us to renew</a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- Support contact -->
+                            <tr>
+                                <td class="pad" style="padding:20px 40px 28px 40px;border-top:1px solid #e5e7eb;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:22px;color:#374151;">
+                                    <strong style="color:#1f2937;">Questions about your subscription?</strong><br/>
+                                    Email: <a href="mailto:support@axolt.com" style="color:#c8322d;text-decoration:underline;">support@axolt.com</a><br/>
+                                    Phone: <a href="tel:+441158944613" style="color:#c8322d;text-decoration:underline;">+44 (0) 115 8944 613</a>
+                                </td>
+                            </tr>
+                        </table>
+                        <!-- Footer -->
+                        <table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+                            <tr>
+                                <td align="center" style="padding:18px 20px;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;color:#6b7280;">
+                                    This is an automatically generated email. Please do not reply to it.<br/>
+                                    &#169; Axolt. All rights reserved.
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
             </table>
         </body>
+        </html>
     </messaging:htmlEmailBody>
 </messaging:emailTemplate>
