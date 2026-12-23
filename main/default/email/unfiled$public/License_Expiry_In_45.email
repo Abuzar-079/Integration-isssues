@@ -1,0 +1,13 @@
+Hi All,
+
+We wanted to inform you that the following license will expire in 45 days:
+
+License Number : {!sfLma__License__c.Name}
+Package : {!sfLma__License__c.sfLma__Package__c}
+Lead : {!sfLma__License__c.sfLma__Lead__c}
+URL : {!sfLma__License__c.Link}
+
+Please ensure that the necessary actions are taken within the specified timeframe.
+
+Regards, 
+Axolt Ltd.
